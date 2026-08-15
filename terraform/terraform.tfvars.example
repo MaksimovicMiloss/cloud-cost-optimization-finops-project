@@ -1,0 +1,16 @@
+# Kopiraj ovaj fajl u terraform.tfvars (koji je u .gitignore) i
+# prilagodi vrednosti. NIKAD ne commit-uj terraform.tfvars sa
+# stvarnim lozinkama u git repozitorijum.
+
+aws_region   = "eu-central-1"
+project_name = "finops-demo"
+environment  = "dev"
+
+web_instance_count = 2
+web_instance_type  = "t3.medium"
+
+db_instance_class       = "db.t3.micro"
+db_allocated_storage_gb = 20
+db_multi_az             = false
+
+# db_password = "postavi-preko-env-ili-secret-managera"

@@ -1,0 +1,34 @@
+# "Teži" demo workload (veći zahtevi za CPU/RAM, više replika) -
+# koristi se da se u dashboard-u vidi znatno veći trošak za
+# "team-backend" namespace u odnosu na "team-frontend".
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-api
+  namespace: team-backend
+  labels:
+    app: backend-api
+    team: backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: backend-api
+  template:
+    metadata:
+      labels:
+        app: backend-api
+        team: backend
+    spec:
+      containers:
+        - name: api
+          image: httpd:2.4-alpine
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+          ports:
+            - containerPort: 80

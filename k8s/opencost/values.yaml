@@ -1,0 +1,32 @@
+# OpenCost konfiguracija za lokalni (on-prem) klaster.
+#
+# provider: custom je KLJUČNO za lokalni klaster - bez toga OpenCost
+# pokušava da upita prave cloud billing API-je (AWS/GCP/Azure) koji
+# ovde ne postoje. costModel ispod definiše referentne cene po
+# jedinici resursa da bi dashboard imao smislene brojeve.
+opencost:
+  prometheus:
+    internal:
+      enabled: true
+      serviceName: prometheus-server
+      namespaceName: prometheus-system
+      port: 80
+
+  ui:
+    enabled: true
+
+  customPricing:
+    enabled: true
+    provider: custom
+    configmapName: opencost-custom-pricing
+    configPath: /tmp/custom-pricing
+    createConfigmap: true
+    costModel:
+      description: "Lokalni (on-prem) klaster - referentne cene za vežbu"
+      CPU: 22.50               # $ / core / mesec
+      RAM: 4.20                # $ / GB / mesec
+      GPU: 693.50               # $ / GPU / mesec
+      storage: 0.0365           # $ / GB / mesec
+      zoneNetworkEgress: 0.01
+      regionNetworkEgress: 0.01
+      internetNetworkEgress: 0.12

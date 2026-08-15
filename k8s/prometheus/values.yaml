@@ -1,0 +1,9 @@
+# Minimalna Prometheus konfiguracija dovoljna za lokalni (kind) klaster.
+# Prometheus je obavezna zavisnost OpenCost-a - on prikuplja metrike
+# potrošnje (CPU/RAM/storage) koje OpenCost pretvara u procenjenu cenu.
+server:
+  persistentVolume:
+    enabled: false
+
+alertmanager:
+  enabled: false
