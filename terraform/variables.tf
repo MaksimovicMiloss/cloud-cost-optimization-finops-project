@@ -43,7 +43,7 @@ variable "web_instance_count" {
 variable "web_instance_type" {
   description = "Tip EC2 instance za web servere"
   type        = string
-  default     = "t3.medium"
+  default     = "t3.large"
 }
 
 variable "web_ami" {
