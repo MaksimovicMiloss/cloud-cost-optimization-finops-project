@@ -41,8 +41,6 @@ cloud-cost-optimization-finops/
 │   ├── 05-open-dashboard.sh
 │   ├── 06-cost-report.sh
 │   └── 99-teardown.sh
-├── docs/
-│   └── IZVESTAJ-TEMPLATE.md    # Template za pisanje izveštaja o projektu
 └── .gitignore
 ```
 
